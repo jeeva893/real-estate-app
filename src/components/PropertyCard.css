@@ -1,0 +1,165 @@
+.property-card {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  transition: all 0.3s;
+  border: 1px solid #f0f0f0;
+}
+
+.property-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+.card-image {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+.property-card:hover .card-image img {
+  transform: scale(1.05);
+}
+
+.card-badges {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  gap: 8px;
+}
+
+.badge {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.badge-sell {
+  background: #e63946;
+  color: #fff;
+}
+
+.badge-rent {
+  background: #2a9d8f;
+  color: #fff;
+}
+
+.badge-verified {
+  background: #fff;
+  color: #2a9d8f;
+}
+
+.btn-fav {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  transition: transform 0.2s;
+}
+
+.btn-fav:hover {
+  transform: scale(1.15);
+}
+
+.card-content {
+  padding: 20px;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.card-price {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #1a1a2e;
+  margin-bottom: 6px;
+}
+
+.card-title {
+  font-size: 1rem;
+  color: #333;
+  margin: 0 0 8px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.card-location {
+  color: #888;
+  font-size: 0.85rem;
+  margin: 0 0 14px;
+}
+
+.card-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #f5f5f5;
+}
+
+.feature {
+  font-size: 0.82rem;
+  color: #666;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 14px;
+  border-top: 1px solid #f5f5f5;
+}
+
+.posted-by {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.poster-type {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.poster-type.owner {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.poster-type.broker {
+  background: #fff3e0;
+  color: #e65100;
+}
+
+.poster-name {
+  font-size: 0.82rem;
+  color: #666;
+}
+
+.posted-date {
+  font-size: 0.78rem;
+  color: #aaa;
+}
