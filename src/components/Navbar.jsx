@@ -46,6 +46,8 @@ const Navbar = () => {
             <div className="nav-auth">
               <Link to="/login" className="nav-link btn-login" onClick={() => setMenuOpen(false)}>Login</Link>
               <Link to="/register" className="nav-link btn-signup" onClick={() => setMenuOpen(false)}>Sign Up</Link>
+              <Link to="/login?role=seller" className="nav-link btn-login" onClick={() => setMenuOpen(false)}>Seller Login</Link>
+              <Link to="/register?role=seller" className="nav-link btn-signup" onClick={() => setMenuOpen(false)}>Seller Sign Up</Link>
             </div>
           )}
         </div>

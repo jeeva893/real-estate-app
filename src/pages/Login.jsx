@@ -1,13 +1,14 @@
 import { useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import './Auth.css';
 
 const Login = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const [searchParams] = useSearchParams();
   const { loginSeller, loginBuyer } = useAuth();
-  const [accountType, setAccountType] = useState('buyer');
+  const accountType = searchParams.get('role') === 'seller' ? 'seller' : 'buyer';
   const [formData, setFormData] = useState({ email: '', password: '' });
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -42,33 +43,13 @@ const Login = () => {
     <div className="auth-page">
       <div className="auth-card">
         <div className="auth-header">
-          <h2>Welcome Back! 👋</h2>
+          <h2>{accountType === 'seller' ? 'Seller Login' : 'Buyer Login'}</h2>
           <p>Login to your True Owner account</p>
         </div>
 
         {error && <div className="auth-error">{error}</div>}
 
         <form onSubmit={handleSubmit} className="auth-form">
-          <div className="form-group">
-            <label>Account Type</label>
-            <div className="user-type-selector">
-              <button
-                type="button"
-                className={`type-btn ${accountType === 'buyer' ? 'active' : ''}`}
-                onClick={() => setAccountType('buyer')}
-              >
-                👤 Buyer
-              </button>
-              <button
-                type="button"
-                className={`type-btn ${accountType === 'seller' ? 'active' : ''}`}
-                onClick={() => setAccountType('seller')}
-              >
-                🏢 Seller / Broker
-              </button>
-            </div>
-          </div>
-
           <div className="form-group">
             <label>Email Address</label>
             <input
@@ -103,7 +84,7 @@ const Login = () => {
         </form>
 
         <p className="auth-switch">
-          Don't have an account? <Link to="/register">Sign Up</Link>
+          Don't have an account? <Link to={accountType === 'seller' ? '/register?role=seller' : '/register'}>Sign Up</Link>
         </p>
       </div>
     </div>

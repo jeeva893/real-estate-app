@@ -128,30 +128,6 @@
   box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.1);
 }
 
-.user-type-selector {
-  display: flex;
-  gap: 10px;
-}
-
-.type-btn {
-  flex: 1;
-  padding: 12px;
-  border: 2px solid #e0e0e0;
-  border-radius: 10px;
-  background: #fff;
-  cursor: pointer;
-  font-size: 0.9rem;
-  font-weight: 600;
-  transition: all 0.2s;
-  color: #666;
-}
-
-.type-btn.active {
-  border-color: #e63946;
-  color: #e63946;
-  background: #fff5f5;
-}
-
 .auth-submit {
   padding: 14px;
   background: linear-gradient(135deg, #e63946, #ff6b6b);
@@ -246,11 +222,4 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .user-type-selector {
-    flex-direction: column;
-  }
-
-  .type-btn {
-    width: 100%;
-  }
 }

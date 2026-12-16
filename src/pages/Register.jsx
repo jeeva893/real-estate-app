@@ -1,12 +1,13 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import './Auth.css';
 
 const Register = () => {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const { registerSeller, registerBuyer } = useAuth();
-  const [accountType, setAccountType] = useState('buyer');
+  const accountType = searchParams.get('role') === 'seller' ? 'seller' : 'buyer';
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -81,7 +82,7 @@ const Register = () => {
 
       if (res?.requiresLogin) {
         setSuccessMsg('Account created successfully! Please login to continue.');
-        setTimeout(() => navigate('/login'), 1200);
+        setTimeout(() => navigate(accountType === 'seller' ? '/login?role=seller' : '/login'), 1200);
       } else {
         navigate('/dashboard');
       }
@@ -96,34 +97,14 @@ const Register = () => {
     <div className="auth-page">
       <div className={`auth-card ${accountType === 'seller' ? 'auth-card-wide' : ''}`}>
         <div className="auth-header">
-          <h2>Create Account 🏠</h2>
-          <p>Join True Owner as a Buyer or Seller / Broker</p>
+          <h2>{accountType === 'seller' ? 'Seller Sign Up' : 'Buyer Sign Up'}</h2>
+          <p>Join True Owner as a {accountType === 'seller' ? 'Seller' : 'Buyer'}</p>
         </div>
 
         {error && <div className="auth-error">{error}</div>}
         {successMsg && <div className="auth-success">{successMsg}</div>}
 
         <form onSubmit={handleSubmit} className="auth-form">
-          <div className="form-group">
-            <label>I am registering as</label>
-            <div className="user-type-selector">
-              <button
-                type="button"
-                className={`type-btn ${accountType === 'buyer' ? 'active' : ''}`}
-                onClick={() => setAccountType('buyer')}
-              >
-                👤 Buyer / Customer
-              </button>
-              <button
-                type="button"
-                className={`type-btn ${accountType === 'seller' ? 'active' : ''}`}
-                onClick={() => setAccountType('seller')}
-              >
-                🏢 Seller / Owner / Broker
-              </button>
-            </div>
-          </div>
-
           <div className="form-group">
             <label>Full Name</label>
             <input
@@ -167,7 +148,7 @@ const Register = () => {
                 <label>Street Address</label>
                 <input
                   type="text"
-                  placeholder="House / Office No., Street Name"
+                  placeholder="House or office number, street name"
                   value={formData.address}
                   onChange={(e) => handleChange('address', e.target.value)}
                   required
@@ -260,7 +241,7 @@ const Register = () => {
         </form>
 
         <p className="auth-switch">
-          Already have an account? <Link to="/login">Login</Link>
+          Already have an account? <Link to={accountType === 'seller' ? '/login?role=seller' : '/login'}>Login</Link>
         </p>
       </div>
     </div>
