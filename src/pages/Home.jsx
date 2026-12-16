@@ -97,7 +97,7 @@ const Home = () => {
       {/* Services Section */}
       <section className="services-section">
         <div className="section-container">
-          <h2 className="section-title">Why Choose PropDeal?</h2>
+          <h2 className="section-title">Why Choose True Owner?</h2>
           <div className="services-grid">
             <div className="service-card">
               <span className="service-icon">💰</span>

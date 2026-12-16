@@ -16,7 +16,9 @@ import {
 
 const PropertyContext = createContext(null);
 
-const FAVORITES_KEY = 'propdeal_favorites';
+const FAVORITES_KEY = 'trueowner_favorites';
+const LEGACY_JEEVA_FAVORITES_KEY = 'jeeva_favorites';
+const LEGACY_FAVORITES_KEY = 'propdeal_favorites';
 
 export const DB_CATEGORIES = [
   {
@@ -69,7 +71,12 @@ export const PropertyProvider = ({ children }) => {
   const [apiCategoriesLoaded, setApiCategoriesLoaded] = useState(false);
   const [favorites, setFavorites] = useState(() => {
     try {
-      const saved = localStorage.getItem(FAVORITES_KEY);
+      let saved = localStorage.getItem(FAVORITES_KEY);
+      if (saved === null) {
+        saved = localStorage.getItem(LEGACY_JEEVA_FAVORITES_KEY);
+        if (saved === null) saved = localStorage.getItem(LEGACY_FAVORITES_KEY);
+        if (saved !== null) localStorage.setItem(FAVORITES_KEY, saved);
+      }
       return saved ? JSON.parse(saved) : [];
     } catch {
       return [];

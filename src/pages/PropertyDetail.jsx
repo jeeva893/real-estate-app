@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useLocation, useNavigate } from 'react-router-dom';
 import { useProperty } from '../context/PropertyContext';
 import { useAuth } from '../context/AuthContext';
 import './PropertyDetail.css';
@@ -15,6 +15,8 @@ const REPORT_REASONS = [
 
 const PropertyDetail = () => {
   const { id } = useParams();
+  const location = useLocation();
+  const navigate = useNavigate();
   const {
     favorites,
     toggleFavorite,
@@ -71,6 +73,12 @@ const PropertyDetail = () => {
       setReporterEmail(user.email);
     }
   }, [user, reporterEmail]);
+
+  useEffect(() => {
+    if (user && location.state?.revealPhone) {
+      setShowPhone(true);
+    }
+  }, [user, location.state]);
 
   if (loading) {
     return (
@@ -135,6 +143,19 @@ const PropertyDetail = () => {
   };
 
   const purposeCode = property.purposeCode || 'SALE';
+
+  const handlePhoneRequest = () => {
+    if (!user) {
+      navigate('/login', {
+        state: {
+          from: `${location.pathname}${location.search}`,
+          revealPhone: true
+        }
+      });
+      return;
+    }
+    setShowPhone(true);
+  };
 
   return (
     <div className="detail-page">
@@ -259,7 +280,7 @@ const PropertyDetail = () => {
                     <button
                       type="button"
                       className="btn-contact btn-primary"
-                      onClick={() => setShowPhone(true)}
+                      onClick={handlePhoneRequest}
                     >
                       📞 Get Phone Number
                     </button>
@@ -271,7 +292,11 @@ const PropertyDetail = () => {
                 )}
 
                 {!user && (
-                  <Link to="/login" className="btn-contact btn-outline">
+                  <Link
+                    to="/login"
+                    state={{ from: `${location.pathname}${location.search}` }}
+                    className="btn-contact btn-outline"
+                  >
                     Login for Full Experience
                   </Link>
                 )}

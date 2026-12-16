@@ -97,7 +97,7 @@ const Register = () => {
       <div className={`auth-card ${accountType === 'seller' ? 'auth-card-wide' : ''}`}>
         <div className="auth-header">
           <h2>Create Account 🏠</h2>
-          <p>Join PropDeal as a Buyer or Seller / Broker</p>
+          <p>Join True Owner as a Buyer or Seller / Broker</p>
         </div>
 
         {error && <div className="auth-error">{error}</div>}

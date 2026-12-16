@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import './Auth.css';
 
 const Login = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const { loginSeller, loginBuyer } = useAuth();
   const [accountType, setAccountType] = useState('buyer');
   const [formData, setFormData] = useState({ email: '', password: '' });
@@ -26,7 +27,10 @@ const Login = () => {
       } else {
         await loginSeller({ email: formData.email.trim(), password: formData.password });
       }
-      navigate('/dashboard');
+      const destination = location.state?.from || '/dashboard';
+      navigate(destination, {
+        state: location.state?.revealPhone ? { revealPhone: true } : undefined
+      });
     } catch (err) {
       setError(err.message || 'Invalid email or password');
     } finally {
@@ -39,7 +43,7 @@ const Login = () => {
       <div className="auth-card">
         <div className="auth-header">
           <h2>Welcome Back! 👋</h2>
-          <p>Login to your PropDeal account</p>
+          <p>Login to your True Owner account</p>
         </div>
 
         {error && <div className="auth-error">{error}</div>}

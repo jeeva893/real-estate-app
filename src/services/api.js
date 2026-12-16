@@ -1,9 +1,16 @@
 export const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL || 'https://realestate.nexovatechzone.com';
 
-const ACCESS_TOKEN_KEY = 'propdeal_access_token';
-const REFRESH_TOKEN_KEY = 'propdeal_refresh_token';
-const USER_KEY = 'propdeal_user';
+const ACCESS_TOKEN_KEY = 'trueowner_access_token';
+const REFRESH_TOKEN_KEY = 'trueowner_refresh_token';
+const USER_KEY = 'trueowner_user';
+
+const LEGACY_JEEVA_ACCESS_TOKEN_KEY = 'jeeva_access_token';
+const LEGACY_JEEVA_REFRESH_TOKEN_KEY = 'jeeva_refresh_token';
+const LEGACY_JEEVA_USER_KEY = 'jeeva_user';
+const LEGACY_ACCESS_TOKEN_KEY = 'propdeal_access_token';
+const LEGACY_REFRESH_TOKEN_KEY = 'propdeal_refresh_token';
+const LEGACY_USER_KEY = 'propdeal_user';
 
 let authFailureHandler = null;
 let tokensUpdatedHandler = null;
@@ -18,12 +25,35 @@ export class ApiError extends Error {
   }
 }
 
+const getMigratedStorageValue = (key, ...legacyKeys) => {
+  const currentValue = localStorage.getItem(key);
+  if (currentValue !== null) return currentValue;
+
+  for (const legacyKey of legacyKeys) {
+    const legacyValue = localStorage.getItem(legacyKey);
+    if (legacyValue !== null) {
+      localStorage.setItem(key, legacyValue);
+      return legacyValue;
+    }
+  }
+
+  return null;
+};
+
 export const tokenStorage = {
-  getAccessToken: () => localStorage.getItem(ACCESS_TOKEN_KEY),
-  getRefreshToken: () => localStorage.getItem(REFRESH_TOKEN_KEY),
+  getAccessToken: () => getMigratedStorageValue(
+    ACCESS_TOKEN_KEY,
+    LEGACY_JEEVA_ACCESS_TOKEN_KEY,
+    LEGACY_ACCESS_TOKEN_KEY
+  ),
+  getRefreshToken: () => getMigratedStorageValue(
+    REFRESH_TOKEN_KEY,
+    LEGACY_JEEVA_REFRESH_TOKEN_KEY,
+    LEGACY_REFRESH_TOKEN_KEY
+  ),
   getUser: () => {
     try {
-      const raw = localStorage.getItem(USER_KEY);
+      const raw = getMigratedStorageValue(USER_KEY, LEGACY_JEEVA_USER_KEY, LEGACY_USER_KEY);
       return raw ? JSON.parse(raw) : null;
     } catch {
       return null;
@@ -44,6 +74,12 @@ export const tokenStorage = {
     localStorage.removeItem(ACCESS_TOKEN_KEY);
     localStorage.removeItem(REFRESH_TOKEN_KEY);
     localStorage.removeItem(USER_KEY);
+    localStorage.removeItem(LEGACY_ACCESS_TOKEN_KEY);
+    localStorage.removeItem(LEGACY_REFRESH_TOKEN_KEY);
+    localStorage.removeItem(LEGACY_USER_KEY);
+    localStorage.removeItem(LEGACY_JEEVA_ACCESS_TOKEN_KEY);
+    localStorage.removeItem(LEGACY_JEEVA_REFRESH_TOKEN_KEY);
+    localStorage.removeItem(LEGACY_JEEVA_USER_KEY);
   }
 };
 
