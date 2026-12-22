@@ -19,7 +19,7 @@ const Navbar = () => {
       <div className="nav-container">
         <Link to="/" className="nav-logo">
           <span className="logo-icon">🏠</span>
-          <span className="logo-text">True Owner</span>
+          <span className="logo-text">Asal Owner</span>
         </Link>
 
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)}>

@@ -16,7 +16,8 @@ import {
 
 const PropertyContext = createContext(null);
 
-const FAVORITES_KEY = 'trueowner_favorites';
+const FAVORITES_KEY = 'asalowner_favorites';
+const LEGACY_TRUE_OWNER_FAVORITES_KEY = 'trueowner_favorites';
 const LEGACY_JEEVA_FAVORITES_KEY = 'jeeva_favorites';
 const LEGACY_FAVORITES_KEY = 'propdeal_favorites';
 
@@ -73,7 +74,8 @@ export const PropertyProvider = ({ children }) => {
     try {
       let saved = localStorage.getItem(FAVORITES_KEY);
       if (saved === null) {
-        saved = localStorage.getItem(LEGACY_JEEVA_FAVORITES_KEY);
+        saved = localStorage.getItem(LEGACY_TRUE_OWNER_FAVORITES_KEY);
+        if (saved === null) saved = localStorage.getItem(LEGACY_JEEVA_FAVORITES_KEY);
         if (saved === null) saved = localStorage.getItem(LEGACY_FAVORITES_KEY);
         if (saved !== null) localStorage.setItem(FAVORITES_KEY, saved);
       }

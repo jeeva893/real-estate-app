@@ -44,7 +44,7 @@ const Login = () => {
       <div className="auth-card">
         <div className="auth-header">
           <h2>{accountType === 'seller' ? 'Seller Login' : 'Buyer Login'}</h2>
-          <p>Login to your True Owner account</p>
+          <p>Login to your Asal Owner account</p>
         </div>
 
         {error && <div className="auth-error">{error}</div>}

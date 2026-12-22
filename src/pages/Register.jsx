@@ -98,7 +98,7 @@ const Register = () => {
       <div className={`auth-card ${accountType === 'seller' ? 'auth-card-wide' : ''}`}>
         <div className="auth-header">
           <h2>{accountType === 'seller' ? 'Seller Sign Up' : 'Buyer Sign Up'}</h2>
-          <p>Join True Owner as a {accountType === 'seller' ? 'Seller' : 'Buyer'}</p>
+          <p>Join Asal Owner as a {accountType === 'seller' ? 'Seller' : 'Buyer'}</p>
         </div>
 
         {error && <div className="auth-error">{error}</div>}
@@ -160,7 +160,7 @@ const Register = () => {
                   <label>City</label>
                   <input
                     type="text"
-                    placeholder="e.g., Bangalore"
+                    placeholder="e.g., Chennai"
                     value={formData.city}
                     onChange={(e) => handleChange('city', e.target.value)}
                     required
@@ -170,7 +170,7 @@ const Register = () => {
                   <label>District</label>
                   <input
                     type="text"
-                    placeholder="e.g., Bangalore Urban"
+                    placeholder="e.g., Chennai"
                     value={formData.district}
                     onChange={(e) => handleChange('district', e.target.value)}
                     required
@@ -183,7 +183,7 @@ const Register = () => {
                   <label>State</label>
                   <input
                     type="text"
-                    placeholder="e.g., Karnataka"
+                    placeholder="e.g., Tamil Nadu"
                     value={formData.state}
                     onChange={(e) => handleChange('state', e.target.value)}
                     required

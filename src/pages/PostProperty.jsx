@@ -519,7 +519,7 @@ const PostProperty = () => {
                   <label>City *</label>
                   <input
                     type="text"
-                    placeholder="e.g., Bangalore"
+                    placeholder="e.g., Chennai"
                     value={formData.city}
                     onChange={(e) => handleChange('city', e.target.value)}
                     required
@@ -532,7 +532,7 @@ const PostProperty = () => {
                   <label>District *</label>
                   <input
                     type="text"
-                    placeholder="e.g., Bangalore Urban"
+                    placeholder="e.g., Chennai"
                     value={formData.district}
                     onChange={(e) => handleChange('district', e.target.value)}
                     required
@@ -542,7 +542,7 @@ const PostProperty = () => {
                   <label>State *</label>
                   <input
                     type="text"
-                    placeholder="e.g., Karnataka"
+                    placeholder="e.g., Tamil Nadu"
                     value={formData.state}
                     onChange={(e) => handleChange('state', e.target.value)}
                     required
