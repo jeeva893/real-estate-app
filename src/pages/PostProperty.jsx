@@ -92,7 +92,8 @@ const PostProperty = () => {
     state: user?.state || '',
     pincode: user?.pincode || '',
     country: 'India',
-    amenities: []
+    amenities: [],
+    imageUrl: ''
   });
 
   useEffect(() => {
@@ -167,7 +168,10 @@ const PostProperty = () => {
           state: p.locationObj?.state || '',
           pincode: p.locationObj?.pincode || '',
           country: p.locationObj?.country || 'India',
-          amenities: p.amenities || []
+          amenities: p.amenities || [],
+          imageUrl: p.raw?.media?.find(
+            (item) => item?.type?.toUpperCase() === 'IMAGE'
+          )?.url || ''
         });
       } catch (err) {
         if (active) setError(err.message || 'Unable to load property for editing');
@@ -244,6 +248,22 @@ const PostProperty = () => {
     return true;
   };
 
+  const validateImageUrl = () => {
+    const value = formData.imageUrl.trim();
+    if (!value) return true;
+
+    try {
+      const url = new URL(value);
+      if (url.protocol !== 'http:' && url.protocol !== 'https:') {
+        throw new Error('Unsupported protocol');
+      }
+      return true;
+    } catch {
+      setError('Please enter a valid HTTP or HTTPS image URL.');
+      return false;
+    }
+  };
+
   const buildPayload = (publishFlag) => {
     const details = {};
     if (showRoomSpecs) {
@@ -280,6 +300,13 @@ const PostProperty = () => {
       details,
       amenities: formData.amenities
     };
+
+    if (formData.imageUrl.trim()) {
+      payload.media = [{
+        type: 'IMAGE',
+        url: formData.imageUrl.trim()
+      }];
+    }
 
     if (formData.purpose === 'RENT' || formData.purpose === 'LEASE') {
       payload.rentPeriod = formData.rentPeriod;
@@ -324,7 +351,7 @@ const PostProperty = () => {
       return;
     }
 
-    if (!validateStep1() || !validateStep2()) {
+    if (!validateStep1() || !validateStep2() || !validateImageUrl()) {
       return;
     }
 
@@ -748,6 +775,16 @@ const PostProperty = () => {
           {step === 3 && (
             <div className="form-step">
               <h2>Amenities & Review</h2>
+
+              <div className="form-group">
+                <label>Property Image URL (optional)</label>
+                <input
+                  type="url"
+                  placeholder="https://example.com/property-image.jpg"
+                  value={formData.imageUrl}
+                  onChange={(e) => handleChange('imageUrl', e.target.value)}
+                />
+              </div>
 
               {catalogAmenities.length > 0 ? (
                 <div className="amenities-selector">

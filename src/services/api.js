@@ -1,5 +1,6 @@
-export const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || 'https://realestate.nexovatechzone.com';
+export const API_BASE_URL = import.meta.env.DEV
+  ? ''
+  : import.meta.env.VITE_API_BASE_URL || 'https://realestate.nexovatechzone.com';
 
 const ACCESS_TOKEN_KEY = 'asalowner_access_token';
 const REFRESH_TOKEN_KEY = 'asalowner_refresh_token';
