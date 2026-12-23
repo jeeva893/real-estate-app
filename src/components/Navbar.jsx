@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import BrandName from './BrandName';
 import './Navbar.css';
 
 const Navbar = () => {
@@ -18,8 +19,12 @@ const Navbar = () => {
     <nav className="navbar">
       <div className="nav-container">
         <Link to="/" className="nav-logo">
-          <span className="logo-icon">🏠</span>
-          <span className="logo-text">Asal Owner</span>
+          <img
+            src="/Gemini_Generated_Image_asalowner.png"
+            alt="Asal Owner logo"
+            className="logo-icon"
+          />
+          <BrandName className="logo-text" />
         </Link>
 
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)}>
@@ -44,10 +49,8 @@ const Navbar = () => {
             </div>
           ) : (
             <div className="nav-auth">
-              <Link to="/login" className="nav-link btn-login" onClick={() => setMenuOpen(false)}>Login</Link>
-              <Link to="/register" className="nav-link btn-signup" onClick={() => setMenuOpen(false)}>Sign Up</Link>
-              <Link to="/login?role=seller" className="nav-link btn-login" onClick={() => setMenuOpen(false)}>Seller Login</Link>
-              <Link to="/register?role=seller" className="nav-link btn-signup" onClick={() => setMenuOpen(false)}>Seller Sign Up</Link>
+              <Link to="/login?role=seller" className="nav-link btn-login" onClick={() => setMenuOpen(false)}>Login</Link>
+              <Link to="/register?role=seller" className="nav-link btn-signup" onClick={() => setMenuOpen(false)}>Sign Up</Link>
             </div>
           )}
         </div>

@@ -1,0 +1,13 @@
+.brand-name {
+  display: inline-flex;
+  gap: 0.18em;
+  white-space: nowrap;
+}
+
+.brand-asal {
+  color: #062a58;
+}
+
+.brand-owner {
+  color: #ff6200;
+}

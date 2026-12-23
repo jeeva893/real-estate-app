@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import BrandName from '../components/BrandName';
 import './Auth.css';
 
 const Register = () => {
@@ -98,7 +99,7 @@ const Register = () => {
       <div className={`auth-card ${accountType === 'seller' ? 'auth-card-wide' : ''}`}>
         <div className="auth-header">
           <h2>{accountType === 'seller' ? 'Seller Sign Up' : 'Buyer Sign Up'}</h2>
-          <p>Join Asal Owner as a {accountType === 'seller' ? 'Seller' : 'Buyer'}</p>
+          <p>Join <BrandName /> as a {accountType === 'seller' ? 'Seller' : 'Buyer'}</p>
         </div>
 
         {error && <div className="auth-error">{error}</div>}

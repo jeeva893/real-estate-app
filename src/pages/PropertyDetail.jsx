@@ -18,8 +18,6 @@ const PropertyDetail = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const {
-    favorites,
-    toggleFavorite,
     fetchPropertyDetail,
     fetchSellerPropertyDetail,
     submitPropertyReport
@@ -96,8 +94,6 @@ const PropertyDetail = () => {
       </div>
     );
   }
-
-  const isFav = favorites.includes(property.id);
 
   const formatPrice = (price, purposeCode, rentPeriod) => {
     const num = Number(price || 0);
@@ -301,14 +297,6 @@ const PropertyDetail = () => {
                   </Link>
                 )}
               </div>
-
-              <button
-                type="button"
-                className={`btn-favorite ${isFav ? 'active' : ''}`}
-                onClick={() => toggleFavorite(property)}
-              >
-                {isFav ? '❤️ Saved to Favorites' : '🤍 Save to Favorites'}
-              </button>
 
               <button
                 type="button"

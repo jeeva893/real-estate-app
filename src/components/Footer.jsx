@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import BrandName from './BrandName';
 import './Footer.css';
 
 const Footer = () => {
@@ -6,7 +7,14 @@ const Footer = () => {
     <footer className="footer">
       <div className="footer-container">
         <div className="footer-section">
-          <h3 className="footer-logo">🏠 Asal Owner</h3>
+          <h3 className="footer-logo">
+            <img
+              src="/Gemini_Generated_Image_asalowner.png"
+              alt="Asal Owner logo"
+              className="footer-logo-image"
+            />
+            <BrandName />
+          </h3>
           <p className="footer-desc">
             India's trusted property platform. Buy, sell, or rent properties directly from owners and verified brokers.
           </p>
@@ -37,7 +45,9 @@ const Footer = () => {
       </div>
 
       <div className="footer-bottom">
-        <p>© 2026 Asal Owner. All rights reserved. | Privacy Policy | Terms of Service</p>
+        <p>
+          © 2026 <BrandName />. All rights reserved. | Privacy Policy | Terms of Service
+        </p>
       </div>
     </footer>
   );

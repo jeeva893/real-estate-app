@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import BrandName from '../components/BrandName';
 import './Auth.css';
 
 const Login = () => {
@@ -44,7 +45,7 @@ const Login = () => {
       <div className="auth-card">
         <div className="auth-header">
           <h2>{accountType === 'seller' ? 'Seller Login' : 'Buyer Login'}</h2>
-          <p>Login to your Asal Owner account</p>
+          <p>Login to your <BrandName /> account</p>
         </div>
 
         {error && <div className="auth-error">{error}</div>}

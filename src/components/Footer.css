@@ -14,9 +14,21 @@
 }
 
 .footer-logo {
-  color: #fff;
   font-size: 1.5rem;
   margin: 0 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-logo-image {
+  width: 72px;
+  height: 38px;
+  object-fit: contain;
+}
+
+.footer .brand-asal {
+  color: #fff;
 }
 
 .footer-desc {

@@ -1,11 +1,7 @@
 import { Link } from 'react-router-dom';
-import { useProperty } from '../context/PropertyContext';
 import './PropertyCard.css';
 
 const PropertyCard = ({ property }) => {
-  const { favorites, toggleFavorite } = useProperty();
-  const isFav = favorites.includes(property.id);
-
   const formatPrice = (price, purposeCode, rentPeriod) => {
     const num = Number(price || 0);
     if (purposeCode === 'RENT' || purposeCode === 'LEASE') {
@@ -42,16 +38,6 @@ const PropertyCard = ({ property }) => {
           </span>
           {property.verified && <span className="badge badge-verified">✓ Verified</span>}
         </div>
-        <button
-          className={`btn-fav ${isFav ? 'active' : ''}`}
-          onClick={(e) => {
-            e.preventDefault();
-            toggleFavorite(property);
-          }}
-          title={isFav ? 'Remove from favorites' : 'Save to favorites'}
-        >
-          {isFav ? '❤️' : '🤍'}
-        </button>
       </div>
 
       <Link to={`/property/${property.id}`} className="card-content">

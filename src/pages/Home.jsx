@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import SearchBar from '../components/SearchBar';
 import PropertyCard from '../components/PropertyCard';
 import { useProperty } from '../context/PropertyContext';
+import BrandName from '../components/BrandName';
 import './Home.css';
 
 const Home = () => {
@@ -97,7 +98,7 @@ const Home = () => {
       {/* Services Section */}
       <section className="services-section">
         <div className="section-container">
-          <h2 className="section-title">Why Choose Asal Owner?</h2>
+          <h2 className="section-title">Why Choose <BrandName />?</h2>
           <div className="services-grid">
             <div className="service-card">
               <span className="service-icon">💰</span>
