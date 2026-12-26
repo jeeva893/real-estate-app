@@ -97,6 +97,21 @@
   border-top: 1px solid #f5f5f5;
 }
 
+.card-amenities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: -4px 0 14px;
+}
+
+.card-amenities span {
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: #f4f6f8;
+  color: #59636e;
+  font-size: 0.72rem;
+}
+
 .feature {
   font-size: 0.82rem;
   color: #666;

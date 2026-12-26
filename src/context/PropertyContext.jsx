@@ -70,6 +70,7 @@ export const PropertyProvider = ({ children }) => {
   const [latestProperties, setLatestProperties] = useState([]);
   const [categories, setCategories] = useState(DB_CATEGORIES);
   const [apiCategoriesLoaded, setApiCategoriesLoaded] = useState(false);
+  const [categoryError, setCategoryError] = useState('');
   const [favorites, setFavorites] = useState(() => {
     try {
       let saved = localStorage.getItem(FAVORITES_KEY);
@@ -98,8 +99,10 @@ export const PropertyProvider = ({ children }) => {
       } else {
         setCategories(DB_CATEGORIES);
       }
-    } catch {
+      setCategoryError('');
+    } catch (error) {
       setCategories(DB_CATEGORIES);
+      setCategoryError(error.message || 'Unable to load property categories.');
     } finally {
       setApiCategoriesLoaded(true);
     }
@@ -134,8 +137,11 @@ export const PropertyProvider = ({ children }) => {
     return res;
   }, []);
 
-  const fetchProperties = useCallback(async (params = {}, { useSearch = false } = {}) => {
-    return useSearch ? searchPublishedProperties(params) : getPublishedProperties(params);
+  const fetchProperties = useCallback(async (params = {}, options = {}) => {
+    const { useSearch = false, ...requestOptions } = options;
+    return useSearch
+      ? searchPublishedProperties(params, requestOptions)
+      : getPublishedProperties(params, requestOptions);
   }, []);
 
   const fetchPropertyDetail = useCallback(async (id) => {
@@ -177,6 +183,7 @@ export const PropertyProvider = ({ children }) => {
         categories,
         allPropertyTypes,
         apiCategoriesLoaded,
+        categoryError,
         favorites,
         savedPropertyMap,
         toggleFavorite,

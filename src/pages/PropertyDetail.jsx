@@ -162,7 +162,15 @@ const PropertyDetail = () => {
         </div>
 
         <div className="detail-gallery">
-          <img src={property.images?.[0]} alt={property.title} className="gallery-main" />
+          <img
+            src={property.images?.[0] || '/Gemini_Generated_Image_asalowner.png'}
+            alt={property.title || 'Property'}
+            className="gallery-main"
+            onError={(event) => {
+              event.currentTarget.onerror = null;
+              event.currentTarget.src = '/Gemini_Generated_Image_asalowner.png';
+            }}
+          />
           <div className="gallery-badges">
             <span className={`badge badge-${purposeCode === 'SALE' ? 'sell' : 'rent'}`}>
               {purposeCode === 'RENT' ? 'FOR RENT' : purposeCode === 'LEASE' ? 'FOR LEASE' : 'FOR SALE'}

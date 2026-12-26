@@ -1,6 +1,35 @@
-export const API_BASE_URL = import.meta.env.DEV
-  ? ''
-  : import.meta.env.VITE_API_BASE_URL || 'https://realestate.nexovatechzone.com';
+const configuredApiBaseUrl = import.meta.env.VITE_API_BASE_URL;
+export const API_BASE_URL = configuredApiBaseUrl
+  ? configuredApiBaseUrl.replace(/\/+$/, '')
+  : import.meta.env.DEV
+    ? ''
+    : 'https://realestate.nexovatechzone.com/api/v1';
+
+const API_VERSION_PATH = '/api/v1';
+
+export const buildApiUrl = (path) => {
+  if (/^https?:\/\//i.test(path)) return path;
+
+  const normalizedPath = path.startsWith('/') ? path : `/${path}`;
+  if (!API_BASE_URL) return normalizedPath;
+
+  const baseUrl = API_BASE_URL.replace(/\/+$/, '');
+  if (
+    baseUrl.endsWith(API_VERSION_PATH) &&
+    (normalizedPath === API_VERSION_PATH || normalizedPath.startsWith(`${API_VERSION_PATH}/`))
+  ) {
+    return `${baseUrl}${normalizedPath.slice(API_VERSION_PATH.length)}`;
+  }
+
+  return `${baseUrl}${normalizedPath}`;
+};
+
+export const resolveResourceUrl = (path) => {
+  if (/^https?:\/\//i.test(path)) return path;
+  const normalizedPath = path.startsWith('/') ? path : `/${path}`;
+  const origin = API_BASE_URL.replace(/\/api\/v1\/?$/, '');
+  return `${origin}${normalizedPath}`;
+};
 
 const ACCESS_TOKEN_KEY = 'asalowner_access_token';
 const REFRESH_TOKEN_KEY = 'asalowner_refresh_token';
@@ -144,7 +173,7 @@ export const rotateRefreshToken = async () => {
   }
 
   refreshPromise = (async () => {
-    const response = await fetch(`${API_BASE_URL}/api/v1/auth/refresh`, {
+    const response = await fetch(buildApiUrl('/api/v1/auth/refresh'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ refreshToken: currentRefreshToken })
@@ -201,10 +230,11 @@ export const apiRequest = async (path, options = {}) => {
     query,
     headers = {},
     auth = true,
-    retry = true
+    retry = true,
+    signal
   } = options;
 
-  let url = `${API_BASE_URL}${path}`;
+  let url = buildApiUrl(path);
   if (query && typeof query === 'object') {
     const params = new URLSearchParams();
     Object.entries(query).forEach(([key, value]) => {
@@ -232,7 +262,8 @@ export const apiRequest = async (path, options = {}) => {
   const response = await fetch(url, {
     method,
     headers: reqHeaders,
-    body: body === undefined ? undefined : isFormData ? body : JSON.stringify(body)
+    body: body === undefined ? undefined : isFormData ? body : JSON.stringify(body),
+    signal
   });
 
   const payload = await parseResponseBody(response);
@@ -255,8 +286,9 @@ export const apiRequest = async (path, options = {}) => {
     });
   }
 
-  if (!response.ok) {
-    throw new ApiError(extractErrorMessage(payload, response.status), response.status, payload);
+  if (!response.ok || payload?.success === false) {
+    const status = response.status || payload?.error?.code || 500;
+    throw new ApiError(extractErrorMessage(payload, status), status, payload);
   }
 
   return payload;

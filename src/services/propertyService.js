@@ -1,12 +1,6 @@
-import { apiRequest, API_BASE_URL } from './api';
+import { apiRequest, resolveResourceUrl } from './api';
 
-const FALLBACK_IMAGES = {
-  apartment: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800',
-  villa: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800',
-  plot: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800',
-  commercial: 'https://images.unsplash.com/photo-1497366216548-37526070297c?w=800',
-  default: 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800'
-};
+const FALLBACK_IMAGE = '/Gemini_Generated_Image_asalowner.png';
 
 const FURNISHING_LABELS = {
   UNFURNISHED: 'Unfurnished',
@@ -25,37 +19,45 @@ const AREA_UNIT_LABELS = {
 
 const resolveMediaUrl = (item) => {
   if (!item) return null;
-  if (typeof item === 'string') {
-    return item.startsWith('http') ? item : `${API_BASE_URL}${item}`;
+  if (typeof item !== 'string' && item.type && item.type !== 'IMAGE') return null;
+
+  const direct = typeof item === 'string' ? item : item.url || item.publicUrl || item.src;
+  const mediaId = typeof item === 'string' ? null : item.mediaId || item.id;
+  const url = direct
+    ? /^https?:\/\//i.test(direct)
+      ? direct
+      : resolveResourceUrl(direct)
+    : mediaId
+      ? resolveResourceUrl(`/api/v1/media/${mediaId}`)
+      : null;
+
+  if (!url) return null;
+  try {
+    const pathname = new URL(url, 'https://asalowner.invalid').pathname;
+    if (/\/(?:gallery|search)(?:\/|$)/i.test(pathname)) return null;
+  } catch {
+    return null;
   }
-  const direct = item.url || item.publicUrl || item.src;
-  if (direct) {
-    return direct.startsWith('http') ? direct : `${API_BASE_URL}${direct}`;
-  }
-  const mediaId = item.mediaId || item.id;
-  if (mediaId) {
-    return `${API_BASE_URL}/api/v1/media/${mediaId}`;
-  }
-  return null;
+  return url;
 };
 
 export const normalizeProperty = (raw) => {
-  if (!raw) return null;
+  if (!raw || typeof raw !== 'object') return null;
 
   const typeName = raw.propertyType?.name || raw.typeName || raw.type || 'Property';
   const categoryName = raw.category?.name || raw.categoryName || 'Residential';
-  const typeKey = typeName.toLowerCase();
-  const fallbackImg =
-    Object.entries(FALLBACK_IMAGES).find(([k]) => typeKey.includes(k))?.[1] ||
-    FALLBACK_IMAGES.default;
 
   const mediaList = Array.isArray(raw.media)
-    ? raw.media.map(resolveMediaUrl).filter(Boolean)
+    ? [...raw.media]
+        .sort((a, b) => Number(Boolean(b?.isPrimary)) - Number(Boolean(a?.isPrimary)) ||
+          Number(a?.sortOrder || 0) - Number(b?.sortOrder || 0))
+        .map(resolveMediaUrl)
+        .filter(Boolean)
     : Array.isArray(raw.images)
       ? raw.images.map(resolveMediaUrl).filter(Boolean)
       : [];
 
-  const images = mediaList.length > 0 ? mediaList : [fallbackImg];
+  const images = mediaList.length > 0 ? mediaList : [FALLBACK_IMAGE];
 
   const purposeUpper = (raw.purpose || 'SALE').toUpperCase();
   const purposeUi =
@@ -82,11 +84,10 @@ export const normalizeProperty = (raw) => {
       : locationParts.join(', ') || 'Location not specified';
 
   const detailsValues = raw.details?.values || raw.details || {};
-  const bedrooms = Number(
-    detailsValues.bhk ?? detailsValues.bedrooms ?? raw.bedrooms ?? 0
-  );
+  const bhk = Number(detailsValues.bhk ?? raw.bhk ?? detailsValues.bedrooms ?? raw.bedrooms ?? 0);
+  const bedrooms = Number(detailsValues.bedrooms ?? raw.bedrooms ?? bhk);
   const bathrooms = Number(detailsValues.bathrooms ?? raw.bathrooms ?? 0);
-  const parkingVal = detailsValues.parking ?? raw.parking ?? 0;
+  const parkingVal = detailsValues.parkingSpaces ?? detailsValues.parking ?? raw.parking ?? 0;
   const parking = typeof parkingVal === 'boolean' ? (parkingVal ? 1 : 0) : Number(parkingVal || 0);
 
   const rawFurnishing =
@@ -106,10 +107,10 @@ export const normalizeProperty = (raw) => {
     (raw.isArchived ? 'ARCHIVED' : 'PUBLISHED')
   ).toUpperCase();
 
-  const createdAt = raw.createdAt || raw.postedDate || new Date().toISOString();
+  const createdAt = raw.publishedAt || raw.createdAt || raw.postedDate || '';
 
   return {
-    id: raw.id || raw._id,
+    id: raw.id ?? raw._id,
     title: raw.title || 'Untitled Property',
     description: raw.description || '',
     category: categoryName,
@@ -125,9 +126,11 @@ export const normalizeProperty = (raw) => {
     areaUnit,
     areaUnitLabel: AREA_UNIT_LABELS[areaUnit] || areaUnit,
     areaSquareMeters: raw.area?.squareMeters ?? null,
+    bhk,
     bedrooms,
     bathrooms,
     parking,
+    facing: detailsValues.facing || raw.facing || '',
     furnishing,
     furnishingCode: rawFurnishing,
     location: locationDisplay,
@@ -138,7 +141,7 @@ export const normalizeProperty = (raw) => {
     postedBy: sellerName,
     postedByPhone: sellerPhone,
     postedByType: 'owner',
-    postedDate: createdAt.split('T')[0],
+    postedDate: createdAt ? createdAt.split('T')[0] : '',
     createdAt,
     verified: raw.verified ?? listingStatus === 'PUBLISHED',
     listingStatus,
@@ -157,9 +160,12 @@ const extractPropertyList = (res) => {
       ? data.properties
       : Array.isArray(data.items)
         ? data.items
-        : [];
+        : null;
+  if (!list) {
+    throw new Error('The properties API returned an unexpected response.');
+  }
   return {
-    properties: list.map(normalizeProperty),
+    properties: list.map(normalizeProperty).filter((property) => property?.id !== undefined && property?.id !== null),
     meta: res?.meta || data?.meta || null
   };
 };
@@ -167,25 +173,31 @@ const extractPropertyList = (res) => {
 const extractSingleProperty = (res) => {
   const data = res?.data ?? res ?? {};
   const prop = data.property ?? data;
-  return normalizeProperty(prop);
+  const property = normalizeProperty(prop);
+  if (!property?.id) {
+    throw new Error('The property API returned an unexpected response.');
+  }
+  return property;
 };
 
 // GET /api/v1/properties — Search published properties
-export const getPublishedProperties = async (params = {}) => {
+export const getPublishedProperties = async (params = {}, { signal } = {}) => {
   const res = await apiRequest('/api/v1/properties', {
     method: 'GET',
     auth: false,
-    query: params
+    query: params,
+    signal
   });
   return extractPropertyList(res);
 };
 
 // GET /api/v1/properties/search — Search published properties
-export const searchPublishedProperties = async (params = {}) => {
+export const searchPublishedProperties = async (params = {}, { signal } = {}) => {
   const res = await apiRequest('/api/v1/properties/search', {
     method: 'GET',
     auth: false,
-    query: params
+    query: params,
+    signal
   });
   return extractPropertyList(res);
 };
@@ -207,7 +219,11 @@ export const getPropertyCategories = async () => {
     auth: false
   });
   const data = res?.data ?? res ?? {};
-  return Array.isArray(data) ? data : data.categories || [];
+  const categories = Array.isArray(data) ? data : data.categories;
+  if (!Array.isArray(categories)) {
+    throw new Error('The property categories API returned an unexpected response.');
+  }
+  return categories;
 };
 
 // GET /api/v1/properties/{id} — Get a published property and public owner contact

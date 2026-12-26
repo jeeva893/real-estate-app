@@ -1,0 +1,98 @@
+.location-autocomplete {
+  position: relative;
+  flex: 1;
+  min-width: 200px;
+}
+
+.location-autocomplete > input {
+  width: 100%;
+  padding: 12px 40px 12px 42px;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  background: #fff;
+}
+
+.location-autocomplete > input:focus {
+  outline: none;
+  border-color: #e63946;
+  box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.1);
+}
+
+.location-autocomplete-icon,
+.location-autocomplete-spinner {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  color: #78818b;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.location-autocomplete-icon {
+  left: 14px;
+}
+
+.location-autocomplete-spinner {
+  right: 14px;
+  animation: location-spin 0.8s linear infinite;
+}
+
+.location-suggestions,
+.location-suggestions-message {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 10;
+  width: 100%;
+  border: 1px solid #e8eaed;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 12px 28px rgba(26, 35, 48, 0.14);
+}
+
+.location-suggestions {
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+}
+
+.location-suggestions button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #333;
+  text-align: left;
+  cursor: pointer;
+}
+
+.location-suggestions button:hover,
+.location-suggestions button:focus-visible {
+  background: #fff1f1;
+  color: #c92f3d;
+  outline: none;
+}
+
+.location-suggestions-message {
+  padding: 12px;
+  color: #9a3412;
+  font-size: 0.82rem;
+}
+
+@keyframes location-spin {
+  to {
+    transform: translateY(-50%) rotate(360deg);
+  }
+}
+
+@media (max-width: 768px) {
+  .location-autocomplete {
+    width: 100%;
+    min-width: unset;
+  }
+}

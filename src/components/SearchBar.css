@@ -34,6 +34,7 @@
 
 .search-form {
   display: flex;
+  flex-wrap: wrap;
   padding: 16px;
   gap: 12px;
   align-items: center;
@@ -79,6 +80,27 @@
   white-space: nowrap;
 }
 
+.search-clear-btn {
+  padding: 11px 14px;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  background: #fff;
+  color: #555;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.search-clear-btn:hover {
+  border-color: #e63946;
+  color: #c92f3d;
+}
+
+.search-category-error {
+  padding: 0 16px 14px;
+  color: #9a3412;
+  font-size: 0.82rem;
+}
+
 .search-btn:hover {
   transform: translateY(-2px);
   box-shadow: 0 4px 15px rgba(230, 57, 70, 0.4);
@@ -90,9 +112,13 @@
   }
 
   .search-select,
-  .search-input,
+  .location-autocomplete,
   .search-btn {
     width: 100%;
     min-width: unset;
+  }
+
+  .search-clear-btn {
+    width: 100%;
   }
 }
